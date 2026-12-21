@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>달마시안 스타필드 수원점 | 스타필드 수원 1층 반려견 동반 양식 레스토랑</title>
-<meta name="claude:search" content="반려견 동반 양식 레스토랑 달마시안 스타필드 수원점의 한 페이지 홈페이지 시안. 흰 바탕에 검은 점박이 무늬와 빨간 포인트, 손그림 달마시안 로고, 옆으로 흐르는 인스타그램 릴스 미리보기, 메뉴 65개와 매장 정보가 담겨 있음.">
 <meta name="description" content="달마시안 스타필드 수원점 — 스타필드 수원 1층(3번 게이트)의 반려견 동반 양식 레스토랑. 파스타·피자·스테이크, 반려견 전용 멍메뉴, 15kg 미만 반려견 출입 가능. 매일 10:00~22:00 (Last Order 20:30) · 0507-1411-0578">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#FBF9F5">
@@ -136,7 +135,7 @@ a{color:inherit}
 .insta-id img{width:54px;height:54px;border-radius:50%;border:1.5px solid var(--ink);background:#fff;padding:6px;object-fit:contain}
 .insta-id b{font-family:var(--display);font-size:17px;letter-spacing:.02em;display:block}
 .insta-id small{font-size:13px;color:var(--muted)}
-.reel-rail{display:flex;gap:18px;width:max-content;animation:marquee 60s linear infinite;padding:12px 0 26px}
+.reel-rail{display:flex;gap:18px;width:max-content;animation:marquee 60s linear infinite;padding:12px 18px 26px 0}
 .reel-rail:hover{animation-play-state:paused}
 .reel{position:relative;width:230px;aspect-ratio:9/16;border-radius:22px;overflow:hidden;flex-shrink:0;background:var(--cream);box-shadow:0 22px 40px -26px rgba(20,20,20,.55);transition:transform .45s var(--ease)}
 .reel:nth-child(even){transform:translateY(26px)}
@@ -146,7 +145,7 @@ a{color:inherit}
 .reel:nth-child(3n) img{animation-delay:-5s}
 .reel:nth-child(3n+1) img{animation-delay:-9s}
 .reel::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.55))}
-.reel figcaption{position:absolute;left:16px;right:16px;bottom:14px;color:#fff;font-size:13.5px;font-weight:700;z-index:1;line-height:1.35;display:flex;align-items:center;gap:7px}
+.reel .reel-cap{position:absolute;left:16px;right:16px;bottom:14px;color:#fff;font-size:13.5px;font-weight:700;z-index:1;line-height:1.35;display:flex;align-items:center;gap:7px}
 .reel .play{position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.88);display:flex;align-items:center;justify-content:center;z-index:1}
 .reel .play svg{width:12px;height:12px;margin-left:2px}
 @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.12) translate(-2%,-2%)}}
@@ -432,6 +431,16 @@ a{color:inherit}
 .rv-link:hover{text-decoration:underline}
 @media (max-width:640px){.rv{padding:32px 0}.rv-panel{grid-template-columns:1fr}.rv-score{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:14px 18px}.rv-score h2{width:100%;margin:0}.rv-big{font-size:34px}.rv-stars{margin:0}.rv-bars{padding:14px 18px}}
 @media (prefers-reduced-motion:reduce){.rv-bg img:first-child{opacity:1}}
+
+/* 리뷰 쓰러 가기 버튼 (리뷰 네모 아래) */
+.rv-write{position:relative;max-width:720px;margin:14px auto 0;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}
+.rv-write span{color:rgba(255,255,255,.85);font-size:13px;font-weight:700;margin-right:4px}
+.rv-write a{color:#fff;text-decoration:none;font-size:13px;font-weight:800;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.55);background:rgba(20,20,20,.35);backdrop-filter:blur(4px);transition:background .2s,color .2s}
+.rv-write a:hover{background:#fff;color:var(--ink)}
+@media (max-width:640px){.rv-write span{width:100%;text-align:center;margin:0 0 2px}.rv-write a{flex:1 1 0;text-align:center;padding:9px 8px}}
+
+/* 움직임 줄이기 설정이면 릴스를 손가락으로 옆으로 넘겨 보기 */
+@media (prefers-reduced-motion:reduce){.insta{overflow-x:auto;-webkit-overflow-scrolling:touch}.reel-rail{animation:none}}
 </style>
 <script type="application/ld+json">
 {
@@ -1407,10 +1416,10 @@ a{color:inherit}
     <nav class="main-nav" aria-label="주요 메뉴">
       <a href="#best">인기 메뉴</a>
       <a href="#reviews">리뷰</a>
-      <a href="#gallery">매장</a>
       <a href="#instagram">인스타</a>
       <a href="#info">매장 정보</a>
             <a href="#menu">메뉴</a>
+      <a href="#gallery">매장</a>
       <a href="#faq">FAQ</a>
       <a href="#english">English</a>
     </nav>
@@ -1443,7 +1452,7 @@ a{color:inherit}
         <div class="hero-actions">
           <a class="btn btn-primary" href="https://www.catchtable.net/shop/dalmatiansuwon" target="_blank" rel="noopener noreferrer">예약하기 (캐치테이블) <span class="arr" aria-hidden="true">→</span></a>
           <a class="btn" href="https://m.place.naver.com/restaurant/1224595723/home" target="_blank" rel="noopener noreferrer">네이버 예약</a>
-          <a class="btn" href="#menu">메뉴 보기</a>
+          <a class="btn" href="#menu" data-menu-filter="all">메뉴 보기</a>
           <a class="btn" href="https://www.google.com/maps/place/?q=place_id:ChIJqSIpHu5DezURdMyAN8B9AkI" target="_blank" rel="noopener noreferrer">지도 보기</a>
         </div>
       </div>
@@ -1468,7 +1477,7 @@ a{color:inherit}
         <p class="section-desc">손님들이 가장 많이 주문하는 메뉴는 부라타&amp;하몽 피자입니다. 빼쉐 파스타, 빠네 파스타, 부채살 스테이크가 뒤를 잇습니다.</p>
       </header>
       <div class="best-grid reveal"><article class="best best-1"><div class="best-photo"><img src="img/menu/m08_lg.webp" alt="부라타&amp;하몽 피자" loading="lazy" width="800" height="800"><span class="best-rank">BEST 1</span></div><div class="best-body"><h3>부라타&amp;하몽 피자</h3><p>부드러운 부라타 치즈와 하몽, 루꼴라를 올린 프리미엄 피자</p><b>29,000원</b></div></article><article class="best"><div class="best-photo"><img src="img/menu/m28_lg.webp" alt="빼쉐 파스타" loading="lazy" width="800" height="800"><span class="best-rank">인기</span></div><div class="best-body"><h3>빼쉐 파스타</h3><p>다양한 해산물이 들어가 시원하면서도 매콤한 토마토 파스타</p><b>26,000원</b></div></article><article class="best"><div class="best-photo"><img src="img/menu/m27_lg.webp" alt="빠네 파스타" loading="lazy" width="800" height="800"><span class="best-rank">인기</span></div><div class="best-body"><h3>빠네 파스타</h3><p>구운 바게트볼에 매콤하고 담백한 크림파스타가 들어간 빠네</p><b>26,000원</b></div></article><article class="best"><div class="best-photo"><img src="img/menu/m06_lg.webp" alt="부채살 스테이크 (200g)" loading="lazy" width="800" height="800"><span class="best-rank">인기</span></div><div class="best-body"><h3>부채살 스테이크 (200g)</h3><p>달마시안의 기본 스테이크, 부채살 200g</p><b>33,900원</b></div></article></div>
-      <div class="cta-row"><a class="btn" href="#menu">전체 메뉴 65개 보기 <span class="arr" aria-hidden="true">→</span></a></div>
+      <div class="cta-row"><a class="btn" href="#menu" data-menu-filter="all">전체 메뉴 65개 보기 <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
   </section>
 
@@ -1486,8 +1495,11 @@ a{color:inherit}
         <div class="rv-bars">
           <div class="rv-top"><h3>“이런 점이 좋았어요” TOP 4</h3><span class="rv-date">2026.12.21 기준 · 네이버</span></div>
           <div class="rv-bar"><b>음식이 맛있어요</b><i><em style="width:100%"></em></i><span>1,500</span></div><div class="rv-bar"><b>인테리어가 멋져요</b><i><em style="width:55%"></em></i><span>819</span></div><div class="rv-bar"><b>매장이 넓어요</b><i><em style="width:50%"></em></i><span>743</span></div><div class="rv-bar"><b>친절해요</b><i><em style="width:35%"></em></i><span>531</span></div>
-          <a class="rv-link" href="https://m.place.naver.com/restaurant/1224595723/review/visitor" target="_blank" rel="noopener noreferrer">네이버 사진 리뷰 보러 가기 →</a>
         </div>
+      </div>
+      <div class="rv-write reveal">
+        <a href="https://m.place.naver.com/restaurant/1224595723/review/visitor" target="_blank" rel="noopener noreferrer">네이버 리뷰 바로가기</a>
+        <a href="https://search.google.com/local/writereview?placeid=ChIJqSIpHu5DezURdMyAN8B9AkI" target="_blank" rel="noopener noreferrer">구글 리뷰 쓰러 가기</a>
       </div>
     </div>
   </section>
@@ -1508,24 +1520,24 @@ a{color:inherit}
       </div>
     </div>
     <div class="reel-rail">
-<a class="reel" href="https://www.instagram.com/reel/Df9mIFWyO9r/" target="_blank" rel="noopener noreferrer"><img src="img/post01.webp" alt="달마시안 스타필드 수원점 인스타그램: 달마시안 크리스마스" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="#141414"/></svg></span><figcaption>🎄 달마시안 크리스마스</figcaption></a>
-<a class="reel" href="https://www.instagram.com/reel/C8rPgU0hpIQ/" target="_blank" rel="noopener noreferrer"><img src="img/post09.webp" alt="달마시안 스타필드 수원점 인스타그램: 댕댕이 인기 멍메뉴" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="#141414"/></svg></span><figcaption>🐶 댕댕이 인기 멍메뉴</figcaption></a>
-<a class="reel" href="https://www.instagram.com/reel/DKgH51iyThy/" target="_blank" rel="noopener noreferrer"><img src="img/post03.webp" alt="달마시안 스타필드 수원점 인스타그램: 새 메뉴가 나왔어요" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="#141414"/></svg></span><figcaption>🍴 새 메뉴가 나왔어요</figcaption></a>
-<a class="reel" href="https://www.instagram.com/reel/C7gx1nZBFDl/" target="_blank" rel="noopener noreferrer"><img src="img/post12.webp" alt="달마시안 스타필드 수원점 인스타그램: 강아지들 천국" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="#141414"/></svg></span><figcaption>🐾 강아지들 천국</figcaption></a>
-<a class="reel" href="https://www.instagram.com/reel/DCf-GFYhv80/" target="_blank" rel="noopener noreferrer"><img src="img/post07.webp" alt="달마시안 스타필드 수원점 인스타그램: 매장 안 대형 트리" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="#141414"/></svg></span><figcaption>✨ 매장 안 대형 트리</figcaption></a>
-<a class="reel" href="https://www.instagram.com/reel/C8o243bB8rV/" target="_blank" rel="noopener noreferrer"><img src="img/post10.webp" alt="달마시안 스타필드 수원점 인스타그램: 시그니처 꽃분수" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="#141414"/></svg></span><figcaption>💐 시그니처 꽃분수</figcaption></a>
-<a class="reel" href="https://www.instagram.com/reel/DDqovOQh5WZ/" target="_blank" rel="noopener noreferrer"><img src="img/post04.webp" alt="달마시안 스타필드 수원점 인스타그램: 크리스마스 포토존" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="#141414"/></svg></span><figcaption>🎅 크리스마스 포토존</figcaption></a>
-<a class="reel" href="https://www.instagram.com/reel/C8MJvujhIJR/" target="_blank" rel="noopener noreferrer"><img src="img/post11.webp" alt="달마시안 스타필드 수원점 인스타그램:  햇살 맛집 달마시안" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="#141414"/></svg></span><figcaption>☀️ 햇살 맛집 달마시안</figcaption></a>
-<a class="reel" href="https://www.instagram.com/reel/DCf72Z4BiuP/" target="_blank" rel="noopener noreferrer"><img src="img/post08.webp" alt="달마시안 스타필드 수원점 인스타그램: 포토존 대형 트리" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="#141414"/></svg></span><figcaption>🎁 포토존 대형 트리</figcaption></a>
-<a class="reel" href="https://www.instagram.com/reel/Df9mIFWyO9r/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img src="img/post01.webp" alt="" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="#141414"/></svg></span><figcaption>🎄 달마시안 크리스마스</figcaption></a>
-<a class="reel" href="https://www.instagram.com/reel/C8rPgU0hpIQ/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img src="img/post09.webp" alt="" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="#141414"/></svg></span><figcaption>🐶 댕댕이 인기 멍메뉴</figcaption></a>
-<a class="reel" href="https://www.instagram.com/reel/DKgH51iyThy/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img src="img/post03.webp" alt="" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="#141414"/></svg></span><figcaption>🍴 새 메뉴가 나왔어요</figcaption></a>
-<a class="reel" href="https://www.instagram.com/reel/C7gx1nZBFDl/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img src="img/post12.webp" alt="" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="#141414"/></svg></span><figcaption>🐾 강아지들 천국</figcaption></a>
-<a class="reel" href="https://www.instagram.com/reel/DCf-GFYhv80/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img src="img/post07.webp" alt="" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="#141414"/></svg></span><figcaption>✨ 매장 안 대형 트리</figcaption></a>
-<a class="reel" href="https://www.instagram.com/reel/C8o243bB8rV/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img src="img/post10.webp" alt="" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="#141414"/></svg></span><figcaption>💐 시그니처 꽃분수</figcaption></a>
-<a class="reel" href="https://www.instagram.com/reel/DDqovOQh5WZ/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img src="img/post04.webp" alt="" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="#141414"/></svg></span><figcaption>🎅 크리스마스 포토존</figcaption></a>
-<a class="reel" href="https://www.instagram.com/reel/C8MJvujhIJR/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img src="img/post11.webp" alt="" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="#141414"/></svg></span><figcaption>☀️ 햇살 맛집 달마시안</figcaption></a>
-<a class="reel" href="https://www.instagram.com/reel/DCf72Z4BiuP/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img src="img/post08.webp" alt="" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="#141414"/></svg></span><figcaption>🎁 포토존 대형 트리</figcaption></a>
+<a class="reel" href="https://www.instagram.com/reel/Df9mIFWyO9r/" target="_blank" rel="noopener noreferrer"><img src="img/post01.webp" alt="달마시안 스타필드 수원점 인스타그램: 달마시안 크리스마스" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="#141414"/></svg></span><span class="reel-cap">🎄 달마시안 크리스마스</span></a>
+<a class="reel" href="https://www.instagram.com/reel/C8rPgU0hpIQ/" target="_blank" rel="noopener noreferrer"><img src="img/post09.webp" alt="달마시안 스타필드 수원점 인스타그램: 댕댕이 인기 멍메뉴" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="#141414"/></svg></span><span class="reel-cap">🐶 댕댕이 인기 멍메뉴</span></a>
+<a class="reel" href="https://www.instagram.com/reel/DKgH51iyThy/" target="_blank" rel="noopener noreferrer"><img src="img/post03.webp" alt="달마시안 스타필드 수원점 인스타그램: 새 메뉴가 나왔어요" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="#141414"/></svg></span><span class="reel-cap">🍴 새 메뉴가 나왔어요</span></a>
+<a class="reel" href="https://www.instagram.com/reel/C7gx1nZBFDl/" target="_blank" rel="noopener noreferrer"><img src="img/post12.webp" alt="달마시안 스타필드 수원점 인스타그램: 강아지들 천국" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="#141414"/></svg></span><span class="reel-cap">🐾 강아지들 천국</span></a>
+<a class="reel" href="https://www.instagram.com/reel/DCf-GFYhv80/" target="_blank" rel="noopener noreferrer"><img src="img/post07.webp" alt="달마시안 스타필드 수원점 인스타그램: 매장 안 대형 트리" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="#141414"/></svg></span><span class="reel-cap">✨ 매장 안 대형 트리</span></a>
+<a class="reel" href="https://www.instagram.com/reel/C8o243bB8rV/" target="_blank" rel="noopener noreferrer"><img src="img/post10.webp" alt="달마시안 스타필드 수원점 인스타그램: 시그니처 꽃분수" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="#141414"/></svg></span><span class="reel-cap">💐 시그니처 꽃분수</span></a>
+<a class="reel" href="https://www.instagram.com/reel/DDqovOQh5WZ/" target="_blank" rel="noopener noreferrer"><img src="img/post04.webp" alt="달마시안 스타필드 수원점 인스타그램: 크리스마스 포토존" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="#141414"/></svg></span><span class="reel-cap">🎅 크리스마스 포토존</span></a>
+<a class="reel" href="https://www.instagram.com/reel/C8MJvujhIJR/" target="_blank" rel="noopener noreferrer"><img src="img/post11.webp" alt="달마시안 스타필드 수원점 인스타그램:  햇살 맛집 달마시안" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="#141414"/></svg></span><span class="reel-cap">☀️ 햇살 맛집 달마시안</span></a>
+<a class="reel" href="https://www.instagram.com/reel/DCf72Z4BiuP/" target="_blank" rel="noopener noreferrer"><img src="img/post08.webp" alt="달마시안 스타필드 수원점 인스타그램: 포토존 대형 트리" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="#141414"/></svg></span><span class="reel-cap">🎁 포토존 대형 트리</span></a>
+<a class="reel" href="https://www.instagram.com/reel/Df9mIFWyO9r/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img src="img/post01.webp" alt="" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="#141414"/></svg></span><span class="reel-cap">🎄 달마시안 크리스마스</span></a>
+<a class="reel" href="https://www.instagram.com/reel/C8rPgU0hpIQ/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img src="img/post09.webp" alt="" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="#141414"/></svg></span><span class="reel-cap">🐶 댕댕이 인기 멍메뉴</span></a>
+<a class="reel" href="https://www.instagram.com/reel/DKgH51iyThy/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img src="img/post03.webp" alt="" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="#141414"/></svg></span><span class="reel-cap">🍴 새 메뉴가 나왔어요</span></a>
+<a class="reel" href="https://www.instagram.com/reel/C7gx1nZBFDl/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img src="img/post12.webp" alt="" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="#141414"/></svg></span><span class="reel-cap">🐾 강아지들 천국</span></a>
+<a class="reel" href="https://www.instagram.com/reel/DCf-GFYhv80/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img src="img/post07.webp" alt="" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="#141414"/></svg></span><span class="reel-cap">✨ 매장 안 대형 트리</span></a>
+<a class="reel" href="https://www.instagram.com/reel/C8o243bB8rV/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img src="img/post10.webp" alt="" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="#141414"/></svg></span><span class="reel-cap">💐 시그니처 꽃분수</span></a>
+<a class="reel" href="https://www.instagram.com/reel/DDqovOQh5WZ/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img src="img/post04.webp" alt="" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="#141414"/></svg></span><span class="reel-cap">🎅 크리스마스 포토존</span></a>
+<a class="reel" href="https://www.instagram.com/reel/C8MJvujhIJR/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img src="img/post11.webp" alt="" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="#141414"/></svg></span><span class="reel-cap">☀️ 햇살 맛집 달마시안</span></a>
+<a class="reel" href="https://www.instagram.com/reel/DCf72Z4BiuP/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img src="img/post08.webp" alt="" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="#141414"/></svg></span><span class="reel-cap">🎁 포토존 대형 트리</span></a>
     </div>
   </section>
 
@@ -1876,6 +1888,11 @@ a{color:inherit}
   tabs.forEach(function (tab) {
     tab.addEventListener('click', function () {
       setFilter(tab.getAttribute('data-filter'));
+      var _m = document.getElementById('menu');
+      if (_m && _m.getBoundingClientRect().top < 0) {
+        var _rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        _m.scrollIntoView({ behavior: _rm ? 'auto' : 'smooth' });
+      }
     });
   });
 
