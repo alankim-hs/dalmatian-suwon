@@ -1921,5 +1921,46 @@ a{color:inherit}
   els.forEach(function (e) { io.observe(e); });
 })();
 </script>
+<script>
+/* 해시 주소(#menu 등)로 진입할 때 웹폰트·이미지 로딩으로 레이아웃이 밀려도 제 위치에 다시 맞춤 */
+(function () {
+  var hash = location.hash;
+  if (!hash || hash.length < 2) return;
+  var target;
+  try { target = document.getElementById(decodeURIComponent(hash.slice(1))); } catch (e) { return; }
+  if (!target) return;
+  var pending = true;
+  var loaded = document.readyState === 'complete';
+  var fontsDone = !(document.fonts && document.fonts.ready);
+  var stop = function () { pending = false; };
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (t) {
+    window.addEventListener(t, stop, { passive: true, once: true });
+  });
+  function align() {
+    if (!pending) return;
+    var de = document.documentElement;
+    var pad = parseFloat(getComputedStyle(de).scrollPaddingTop) || 0;
+    var top = target.getBoundingClientRect().top + (window.pageYOffset || de.scrollTop) - pad;
+    var max = de.scrollHeight - window.innerHeight;
+    var prev = de.style.scrollBehavior;
+    de.style.scrollBehavior = 'auto';
+    window.scrollTo(0, Math.max(0, Math.min(top, max)));
+    de.style.scrollBehavior = prev;
+  }
+  function settle() {
+    if (loaded && fontsDone) setTimeout(function () { align(); stop(); }, 300);
+  }
+  align();
+  requestAnimationFrame(align);
+  window.addEventListener('load', function () { loaded = true; align(); settle(); });
+  window.addEventListener('resize', align);
+  if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+    document.fonts.ready.then(function () { fontsDone = true; align(); settle(); });
+  }
+  [120, 400, 900, 1800].forEach(function (ms) { setTimeout(align, ms); });
+  setTimeout(stop, 10000);
+  settle();
+})();
+</script>
 </body>
 </html>
